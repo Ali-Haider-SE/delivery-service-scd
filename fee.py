@@ -5,11 +5,11 @@ RATES = {
 }
 
 
-def calculate_fee(service_type, quantity):
-    if service_type not in RATES:
+def calculate_fee(kind: str, quantity: int) -> int:
+    if kind not in RATES:
         raise ValueError("Invalid service type")
 
     if quantity <= 0:
         raise ValueError("Quantity must be greater than zero")
 
-    return RATES[service_type] * quantity
+    return RATES[kind] * quantity
